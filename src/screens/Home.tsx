@@ -4,6 +4,7 @@ import { PinPad } from '../components/PinPad';
 import { getClinicId, startSession, verifyPin } from '../lib/clinic';
 import { DEMO_PINS, seedDemo } from '../lib/demo';
 import { navigate } from '../hooks/useUi';
+import { adminSignOut } from '../lib/admin';
 import { useSyncState } from '../sync/state';
 import { useClinic } from '../hooks/useData';
 import type { Role } from '../lib/types';
@@ -41,7 +42,12 @@ export function Home({ presetRole }: { presetRole?: Role }) {
     <div className="min-h-full bg-gradient-to-b from-sky-50 to-canvas dark:from-[#0b1220] dark:to-[#0b1220]">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-5 pt-5">
         <ConnectionBadge />
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <button className="btn-ghost !px-3 text-sm" onClick={adminSignOut} title="تسجيل خروج المدير">
+            <Icon.Lock /> خروج المدير
+          </button>
+          <ThemeToggle />
+        </div>
       </div>
 
       <div className="mx-auto max-w-5xl px-5 pb-12 pt-6">

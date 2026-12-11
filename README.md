@@ -43,5 +43,12 @@ npm run build:single   # ملف HTML واحد للعرض السريع (بدون 
 - الاستقبال: `F2` للانتقال لحقل الاسم، `Enter` للإضافة.
 - الطبيب: `مسافة` استدعاء التالي · `R` إعادة النداء · `F` إنهاء الكشف.
 
+## دخول المدير
+أي شخص يفتح الرابط يرى أولاً شاشة «دخول المدير». لتغيير كلمة المرور بدون تعديل الكود: احسب
+`sha256("iyadati-admin:admin:<كلمة المرور>")` وضعه كـ Secret باسم `ADMIN_HASH` في
+Settings ← Secrets and variables ← Actions، ثم أعد تشغيل النشر.
+
+> ملاحظة: الموقع ثابت، لذا هذه البوابة تمنع الاستخدام العادي لكنها ليست حماية حقيقية للبيانات. الحماية الحقيقية عبر Supabase Auth + RLS.
+
 ## التقنيات
 Vite 8 · React 19 · TypeScript · Tailwind CSS 4 · Dexie 4 (IndexedDB) · vite-plugin-pwa (Workbox) · Supabase (PostgreSQL + Realtime) · خط IBM Plex Sans Arabic مضمّن.

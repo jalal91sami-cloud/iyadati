@@ -7,6 +7,8 @@ import { Settings } from './screens/Settings';
 import { navigate, useRoute } from './hooks/useUi';
 import { getClinicId, getSession, hasStaffSession, startSession } from './lib/clinic';
 import { Showcase } from './screens/Showcase';
+import { AdminLogin } from './screens/AdminLogin';
+import { isAdminSignedIn } from './lib/admin';
 import { ensureDemoData } from './lib/demo';
 import { syncStore } from './sync/state';
 import { openDb } from './lib/db';
@@ -61,6 +63,7 @@ export default function App() {
         </div>
       </div>
     );
+  if (!isAdminSignedIn()) return <AdminLogin />;
   if (!ready) return <Splash />;
 
   const clinicId = getClinicId();
